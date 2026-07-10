@@ -2,7 +2,9 @@ services:
   bds:
     container_name: minecraft
     image: itzg/minecraft-bedrock-server
-    restart: unless-stopped
+    # Disabled: won't start on default `docker compose up`. Start with `--profile manual`.
+    profiles: ["manual"]
+    restart: "no"
     environment:
       EULA: "TRUE"
       ALLOW_LIST: true
