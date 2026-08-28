@@ -1,5 +1,5 @@
 #!/bin/bash
 
-cd /home/pi/homeserver/minecraft
+cd "$(dirname "$(readlink -f "$0")")"
 docker compose pull
 docker compose up -d
